@@ -1,0 +1,40 @@
+{
+  "name": "encap-test-runner",
+  "version": "1.0.0",
+  "description": "Euro NCAP ADAS Test Execution & Data Organizer Desktop App",
+  "main": "dist-electron/main/index.js",
+  "author": "ADAS Test Engineering",
+  "license": "MIT",
+  "scripts": {
+    "generate:protocols": "node scripts/generate_protocols.mjs && node scripts/verify_assets.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "build:renderer": "vite build",
+    "build:main": "esbuild src/main/index.ts --bundle --platform=node --target=node20 --format=cjs --external:electron --outfile=dist-electron/main/index.js && esbuild src/main/preload.ts --bundle --platform=node --target=node20 --format=cjs --external:electron --outfile=dist-electron/main/preload.js",
+    "build": "npm run generate:protocols && npm run build:renderer && npm run build:main",
+    "start": "electron .",
+    "dev:renderer": "vite",
+    "test": "vitest run",
+    "dist:dir": "npm run build && electron-builder --win --dir",
+    "dist:win": "npm run build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

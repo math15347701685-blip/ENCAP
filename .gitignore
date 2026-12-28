@@ -1,0 +1,15 @@
+node_modules/
+dist-electron/
+dist-renderer/
+release/
+
+# Local project test data & logs
+.encap_project/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Copyrighted official Euro NCAP PDF cropped diagrams (do NOT commit to public repos)
+protocols/assets/
